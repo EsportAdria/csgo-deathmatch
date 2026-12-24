@@ -158,17 +158,12 @@ public int GetWeaponTeam(const char[] weapon)
 
 void GiveSkinnedWeapon(int client, const char[] weapon, bool primary, bool random = false)
 {
-    int playerTeam = GetEntProp(client, Prop_Data, "m_iTeamNum");
-    int weaponTeam = GetWeaponTeam(weapon);
     bool playerVIP = CheckCommandAccess(client, "dm_access_weapons_awp", ADMFLAG_RESERVATION);
     bool awpCurrent = strcmp(weapon, "weapon_awp") == 0;
     bool awpPrevious = strcmp(g_sPrimaryWeaponPrevious[client], "weapon_awp") == 0;
 
-    if (weaponTeam > 0)
-        SetEntProp(client, Prop_Data, "m_iTeamNum", weaponTeam);
-
+    // A plain give: a weapon of the other team comes in its default look.
     GivePlayerItem(client, weapon);
-    SetEntProp(client, Prop_Data, "m_iTeamNum", playerTeam);
 
     if (g_cvDM_fast_equip.BoolValue)
         RequestFrame(Frame_FastSwitch, GetClientSerial(client));
