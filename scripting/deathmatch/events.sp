@@ -888,9 +888,16 @@ public Action Event_AmbientSound(char sample[PLATFORM_MAX_PATH], int& client, fl
 
 public void OnEntityCreated(int entity, const char[] classname)
 {
-    if (g_cvDM_remove_chickens.BoolValue)
-        if (strcmp(classname, "chicken") == 0)
-            RemoveEntity(entity);
+    // The game is not done making it: removing it here corrupts the memory.
+    if (g_cvDM_remove_chickens.BoolValue && strcmp(classname, "chicken") == 0)
+        RequestFrame(Frame_RemoveChicken, EntIndexToEntRef(entity));
+}
+
+void Frame_RemoveChicken(int ref)
+{
+    int entity = EntRefToEntIndex(ref);
+    if (entity != INVALID_ENT_REFERENCE)
+        RemoveEntity(entity);
 }
 
 public Action Event_TextMsg(UserMsg msg_id, BfRead msg, const int[] players, int playersNum, bool reliable, bool init)
