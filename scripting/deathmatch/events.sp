@@ -212,8 +212,12 @@ public void Event_PlayerSpawn(Event event, const char[] name, bool dontBroadcast
                 {
                     char config[256];
                     g_cvDM_config_name.GetString(config, sizeof(config));
-                    PrintHintText(client, "Welcome to Deathmatch\nMode: %s", config);
-                    CPrintToChat(client, "%t Welcome to {green}Deathmatch {default}with mode: {purple}%s", "Chat Tag", config);
+                    char server[64];
+                    FindConVar("hostname").GetString(server, sizeof(server));
+                    if (server[0] == '\0')
+                        strcopy(server, sizeof(server), "Deathmatch");
+                    PrintHintText(client, "Welcome to %s\nMode: %s", server, config);
+                    CPrintToChat(client, "%t Welcome to {green}%s {default}with mode: {purple}%s", "Chat Tag", server, config);
                     g_bWelcomeMessage[client] = true;
                 }
                 /* Display help message. */
