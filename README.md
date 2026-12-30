@@ -1,4 +1,4 @@
-> Private copy of [Maxximou5/csgo-deathmatch](https://github.com/Maxximou5/csgo-deathmatch) (GPL-3.0, archived upstream) for the EsportAdria panel. All credit for the plugin goes to Maxximou5 and its contributors.
+> Changed copy of [Maxximou5/csgo-deathmatch](https://github.com/Maxximou5/csgo-deathmatch) (GPL-3.0, archived upstream), made for servers run from a 5Stack panel. All credit for the plugin goes to Maxximou5 and its contributors.
 >
 > Changes here: the `TeamSkins` lists in the configs are empty, so a player's team is never switched while a weapon is given, and `scripts/build-release.sh` builds the release zip. The config loader plugin is not in the zip.
 
